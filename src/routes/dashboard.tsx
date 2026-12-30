@@ -36,9 +36,7 @@ export const Route = createFileRoute('/dashboard')({
     } catch (error) {
       if (isRedirect(error)) throw error
       authStore.clearAuthSession()
-      // Load the document so Cloudflare Access can intercept the request at the edge;
-      // a client-side redirect would bypass SSO and only offer the site token form.
-      if (!isLoginPath) throw redirect({ to: '/dashboard/login', reloadDocument: true })
+      if (!isLoginPath) throw redirect({ to: '/dashboard/login' })
     }
   },
   component: DashboardLayout,
